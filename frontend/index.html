@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRC Exception Manager – Société Générale</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --sg-red: #e60028;
+  --sg-dark: #1a1a2e;
+  --bg: #0f0f1a;
+  --bg2: #16213e;
+  --bg3: #1e2a4a;
+  --card: #1a2540;
+  --border: #2a3a6a;
+  --text: #e8eaf6;
+  --text2: #8892b0;
+  --green: #00d4aa;
+  --yellow: #ffd166;
+  --orange: #ff9f43;
+  --red: #ff6b6b;
+  --purple: #a855f7;
+  --blue: #4fc3f7;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* ── Header ── */
+header {
+  background: linear-gradient(135deg, #0a0a1a 0%, var(--sg-red) 100%);
+  padding:0 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px; border-bottom:2px solid var(--sg-red);
+  position:sticky; top:0; z-index:100;
+}
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-text { font-size:1.3rem; font-weight:700; letter-spacing:1px; }
+.logo-sub { font-size:0.7rem; color:rgba(255,255,255,0.7); letter-spacing:2px; }
+.header-right { display:flex; align-items:center; gap:1rem; }
+.alert-badge {
+  background:var(--red); color:#fff; border-radius:50%; width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700;
+  cursor:pointer; position:relative;
+}
+.header-time { color:rgba(255,255,255,0.7); font-size:0.8rem; }
+.btn { padding:6px 14px; border:none; border-radius:6px; cursor:pointer; font-size:0.8rem; font-weight:600; transition:all .2s; }
+.btn-primary { background:var(--sg-red); color:#fff; }
+.btn-primary:hover { background:#c4001f; }
+.btn-success { background:var(--green); color:#000; }
+.btn-outline { background:transparent; border:1px solid var(--border); color:var(--text); }
+.btn-outline:hover { background:var(--bg3); }
+
+/* ── Nav tabs ── */
+.nav-tabs { background:var(--bg2); border-bottom:1px solid var(--border); display:flex; padding:0 2rem; }
+.nav-tab {
+  padding:14px 20px; cursor:pointer; font-size:0.9rem; color:var(--text2);
+  border-bottom:3px solid transparent; transition:all .2s; white-space:nowrap;
+}
+.nav-tab.active { color:var(--sg-red); border-bottom-color:var(--sg-red); font-weight:600; }
+.nav-tab:hover { color:var(--text); }
+
+/* ── Main layout ── */
+main { padding:1.5rem 2rem; max-width:1600px; margin:0 auto; }
+.section { display:none; }
+.section.active { display:block; }
+
+/* ── Metric cards ── */
+.metrics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+.metric-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px;
+  padding:1.2rem; position:relative; overflow:hidden;
+}
+.metric-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+}
+.metric-card.red::before { background:var(--red); }
+.metric-card.yellow::before { background:var(--yellow); }
+.metric-card.green::before { background:var(--green); }
+.metric-card.orange::before { background:var(--orange); }
+.metric-card.blue::before { background:var(--blue); }
+.metric-card.purple::before { background:var(--purple); }
+.metric-label { font-size:0.72rem; color:var(--text2); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.metric-value { font-size:2rem; font-weight:700; line-height:1; }
+.metric-sub { font-size:0.75rem; color:var(--text2); margin-top:6px; }
+.metric-card.red .metric-value { color:var(--red); }
+.metric-card.yellow .metric-value { color:var(--yellow); }
+.metric-card.green .metric-value { color:var(--green); }
+.metric-card.orange .metric-value { color:var(--orange); }
+.metric-card.blue .metric-value { color:var(--blue); }
+.metric-card.purple .metric-value { color:var(--purple); }
+
+/* ── Charts grid ── */
+.charts-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+.chart-card {
+  background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem;
+}
+.chart-title { font-size:0.9rem; font-weight:600; margin-bottom:1rem; color:var(--text); }
+.chart-wrap { position:relative; height:220px; }
+
+/* ── Table ── */
+.table-toolbar {
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  background:var(--card); border:1px solid var(--border); border-radius:12px 12px 0 0;
+  padding:1rem 1.5rem;
+}
+.search-input {
+  background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+  padding:8px 12px; color:var(--text); font-size:0.85rem; width:240px;
+}
+.search-input:focus { outline:none; border-color:var(--sg-red); }
+.filter-select {
+  background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+  padding:8px 12px; color:var(--text); font-size:0.85rem;
+}
+.filter-select:focus { outline:none; }
+.table-wrap {
+  overflow-x:auto;
+  background:var(--card); border:1px solid var(--border); border-top:none; border-radius:0 0 12px 12px;
+}
+table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+thead th {
+  background:var(--bg3); color:var(--text2); font-size:0.72rem; letter-spacing:1px;
+  text-transform:uppercase; padding:10px 12px; text-align:left;
+  border-bottom:1px solid var(--border); cursor:pointer; white-space:nowrap;
+}
+thead th:hover { color:var(--text); }
+thead th.sorted { color:var(--sg-red); }
+tbody tr { border-bottom:1px solid rgba(42,58,106,0.5); transition:background .15s; }
+tbody tr:hover { background:rgba(255,255,255,0.03); }
+tbody td { padding:10px 12px; vertical-align:middle; }
+.badge {
+  display:inline-block; padding:3px 8px; border-radius:20px;
+  font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
+}
+.badge-critical { background:rgba(255,107,107,0.2); color:var(--red); }
+.badge-high     { background:rgba(255,159,67,0.2);  color:var(--orange); }
+.badge-medium   { background:rgba(255,209,102,0.2); color:var(--yellow); }
+.badge-low      { background:rgba(0,212,170,0.2);   color:var(--green); }
+.badge-active   { background:rgba(0,212,170,0.2);   color:var(--green); }
+.badge-expired  { background:rgba(255,107,107,0.2); color:var(--red); }
+.badge-pending  { background:rgba(255,209,102,0.2); color:var(--yellow); }
+.badge-revoked  { background:rgba(136,146,176,0.2); color:var(--text2); }
+.badge-renewal  { background:rgba(79,195,247,0.2);  color:var(--blue); }
+.badge-anomaly  { background:rgba(168,85,247,0.2);  color:var(--purple); }
+.risk-bar { background:var(--bg3); border-radius:4px; height:6px; width:80px; overflow:hidden; }
+.risk-fill { height:100%; border-radius:4px; }
+.risk-fill.critical { background:var(--red); }
+.risk-fill.high     { background:var(--orange); }
+.risk-fill.medium   { background:var(--yellow); }
+.risk-fill.low      { background:var(--green); }
+.action-btn { background:none; border:1px solid var(--border); border-radius:6px; color:var(--text2); padding:4px 8px; cursor:pointer; font-size:0.75rem; margin-left:4px; }
+.action-btn:hover { border-color:var(--sg-red); color:var(--text); }
+
+/* ── Pagination ── */
+.pagination { display:flex; align-items:center; gap:8px; padding:1rem; justify-content:flex-end; }
+.page-btn {
+  background:var(--bg3); border:1px solid var(--border); border-radius:6px;
+  color:var(--text); padding:6px 12px; cursor:pointer; font-size:0.82rem;
+}
+.page-btn:hover, .page-btn.active { background:var(--sg-red); border-color:var(--sg-red); }
+.page-info { color:var(--text2); font-size:0.82rem; }
+
+/* ── Alerts panel ── */
+.alerts-list { display:flex; flex-direction:column; gap:10px; }
+.alert-item {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:1rem 1.2rem; display:flex; align-items:flex-start; gap:12px;
+}
+.alert-item.critical { border-left:4px solid var(--red); }
+.alert-item.high     { border-left:4px solid var(--orange); }
+.alert-item.medium   { border-left:4px solid var(--yellow); }
+.alert-icon { font-size:1.4rem; flex-shrink:0; margin-top:2px; }
+.alert-content { flex:1; }
+.alert-title { font-weight:600; font-size:0.9rem; margin-bottom:4px; }
+.alert-msg   { font-size:0.82rem; color:var(--text2); }
+.alert-meta  { font-size:0.72rem; color:var(--text2); margin-top:6px; }
+.mark-read-btn {
+  background:none; border:1px solid var(--border); border-radius:6px;
+  color:var(--text2); padding:4px 10px; cursor:pointer; font-size:0.75rem; flex-shrink:0;
+}
+.mark-read-btn:hover { color:var(--text); }
+
+/* ── Risk heatmap ── */
+.heatmap-wrap { overflow-x:auto; }
+.heatmap-table { border-collapse:collapse; font-size:0.8rem; width:100%; }
+.heatmap-table th { padding:8px 12px; color:var(--text2); font-size:0.72rem; text-align:left; }
+.heatmap-cell {
+  padding:12px 16px; border-radius:6px; text-align:center;
+  font-weight:700; font-size:0.9rem; cursor:default;
+}
+.heatmap-dept { padding:8px 12px; color:var(--text); font-size:0.8rem; font-weight:600; }
+
+/* ── New exception form ── */
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:0.8rem; color:var(--text2); font-weight:600; letter-spacing:0.5px; }
+.form-control {
+  background:var(--bg3); border:1px solid var(--border); border-radius:8px;
+  padding:10px 12px; color:var(--text); font-size:0.85rem;
+}
+.form-control:focus { outline:none; border-color:var(--sg-red); }
+.form-control option { background:var(--bg2); }
+.form-full { grid-column:1 / -1; }
+.form-actions { display:flex; gap:1rem; margin-top:1.5rem; justify-content:flex-end; }
+.card-panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; }
+.panel-title { font-size:1.1rem; font-weight:700; margin-bottom:1.2rem; display:flex; align-items:center; gap:8px; }
+
+/* ── Modal ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7);
+  z-index:200; align-items:center; justify-content:center;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--bg2); border:1px solid var(--border); border-radius:16px;
+  padding:2rem; width:680px; max-width:95vw; max-height:85vh; overflow-y:auto;
+}
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+.modal-title { font-size:1.1rem; font-weight:700; }
+.modal-close { background:none; border:none; color:var(--text2); cursor:pointer; font-size:1.4rem; }
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.detail-item label { font-size:0.72rem; color:var(--text2); letter-spacing:1px; text-transform:uppercase; }
+.detail-item p { font-size:0.9rem; margin-top:4px; }
+.audit-entry { background:var(--bg3); border-radius:8px; padding:10px; margin-bottom:8px; font-size:0.82rem; }
+.audit-action { font-weight:600; color:var(--blue); }
+.audit-by { color:var(--text2); }
+.audit-time { font-size:0.72rem; color:var(--text2); margin-top:4px; }
+
+/* ── Loading spinner ── */
+.spinner { text-align:center; padding:3rem; color:var(--text2); font-size:0.9rem; }
+.spinner::after { content:''; display:inline-block; width:32px; height:32px; border:3px solid var(--border); border-top-color:var(--sg-red); border-radius:50%; animation:spin .8s linear infinite; vertical-align:middle; margin-left:12px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ── Toast ── */
+.toast {
+  position:fixed; bottom:2rem; right:2rem; background:var(--bg3);
+  border:1px solid var(--border); border-radius:10px; padding:12px 20px;
+  font-size:0.85rem; z-index:500; transform:translateY(100px); opacity:0;
+  transition:all .3s; min-width:260px;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+.toast.success { border-left:4px solid var(--green); }
+.toast.error   { border-left:4px solid var(--red); }
+
+/* ── Report page ── */
+.report-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div>
+      <div class="logo-text">⚡ GRC Exception Manager</div>
+      <div class="logo-sub">Société Générale · Policy Governance & Risk</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="header-time" id="headerTime"></span>
+    <div class="alert-badge" id="alertBadge" onclick="switchTab('alerts')" title="View alerts">0</div>
+    <button class="btn btn-primary" onclick="switchTab('new-exception')">+ New Exception</button>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 Dashboard</div>
+  <div class="nav-tab" data-tab="exceptions" onclick="switchTab('exceptions')">📋 Exception Registry</div>
+  <div class="nav-tab" data-tab="alerts" onclick="switchTab('alerts')">🔔 Alerts</div>
+  <div class="nav-tab" data-tab="heatmap" onclick="switchTab('heatmap')">🔥 Risk Heatmap</div>
+  <div class="nav-tab" data-tab="audit" onclick="switchTab('audit')">📑 Audit Report</div>
+  <div class="nav-tab" data-tab="new-exception" onclick="switchTab('new-exception')">➕ New Exception</div>
+</nav>
+
+<main>
+
+<!-- ── DASHBOARD ── -->
+<section id="tab-dashboard" class="section active">
+  <div class="metrics-grid" id="metricsGrid">
+    <div class="spinner">Loading dashboard</div>
+  </div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Active Exceptions by Risk Level</div>
+      <div class="chart-wrap"><canvas id="riskLevelChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Exception Types (Active)</div>
+      <div class="chart-wrap"><canvas id="typeChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Monthly Exception Trend</div>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Anomaly Breakdown</div>
+      <div class="chart-wrap"><canvas id="anomalyChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card-panel">
+    <div class="panel-title">🚨 Top 10 Highest Risk Active Exceptions</div>
+    <div class="table-wrap" style="border-radius:8px; border:1px solid var(--border);">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Type</th><th>Department</th><th>Requester</th>
+          <th>Risk Level</th><th>Risk Score</th><th>Days Active</th><th>Status</th><th>Anomaly</th>
+        </tr></thead>
+        <tbody id="topRiskTable"><tr><td colspan="9" class="spinner">Loading</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXCEPTION REGISTRY ── -->
+<section id="tab-exceptions" class="section">
+  <div class="table-toolbar">
+    <input class="search-input" id="searchInput" placeholder="Search ID, requester, system…" oninput="debounceSearch()">
+    <select class="filter-select" id="statusFilter" onchange="loadExceptions()">
+      <option value="">All Statuses</option>
+      <option value="Active">Active</option>
+      <option value="Expired">Expired</option>
+      <option value="Pending Review">Pending Review</option>
+      <option value="Revoked">Revoked</option>
+      <option value="Under Renewal">Under Renewal</option>
+    </select>
+    <select class="filter-select" id="riskFilter" onchange="loadExceptions()">
+      <option value="">All Risk Levels</option>
+      <option value="Critical">Critical</option>
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+    <select class="filter-select" id="anomalyFilter" onchange="loadExceptions()">
+      <option value="false">All Exceptions</option>
+      <option value="true">Anomalies Only</option>
+    </select>
+    <button class="btn btn-outline" onclick="exportCSV()">⬇ Export CSV</button>
+    <span id="tableCount" style="color:var(--text2); font-size:0.82rem; margin-left:auto;"></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th onclick="setSort('id')">ID</th>
+        <th onclick="setSort('exception_type')">Type</th>
+        <th onclick="setSort('department')">Dept</th>
+        <th onclick="setSort('requester')">Requester</th>
+        <th onclick="setSort('risk_level')" class="sorted">Risk Level</th>
+        <th onclick="setSort('risk_score')">Risk Score</th>
+        <th onclick="setSort('status')">Status</th>
+        <th onclick="setSort('expiry_date')">Expires</th>
+        <th onclick="setSort('days_active')">Days Active</th>
+        <th>Anomaly</th>
+        <th>Actions</th>
+      </tr></thead>
+      <tbody id="exceptionsTable"><tr><td colspan="11" class="spinner">Loading</td></tr></tbody>
+    </table>
+    <div class="pagination" id="paginationDiv"></div>
+  </div>
+</section>
+
+<!-- ── ALERTS ── -->
+<section id="tab-alerts" class="section">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2 style="font-size:1.1rem; font-weight:700;">🔔 Active Alerts</h2>
+    <div style="display:flex; gap:8px;">
+      <select class="filter-select" id="alertSeverityFilter" onchange="loadAlerts()">
+        <option value="">All Severities</option>
+        <option value="critical">Critical</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+      </select>
+    </div>
+  </div>
+  <div class="alerts-list" id="alertsList"><div class="spinner">Loading alerts</div></div>
+</section>
+
+<!-- ── RISK HEATMAP ── -->
+<section id="tab-heatmap" class="section">
+  <div class="card-panel">
+    <div class="panel-title">🔥 Risk Heatmap — Department × Risk Level</div>
+    <p style="color:var(--text2); font-size:0.82rem; margin-bottom:1.2rem;">
+      Cell color intensity represents exception count. Darker = more exceptions = higher exposure.
+    </p>
+    <div class="heatmap-wrap" id="heatmapContainer"><div class="spinner">Loading</div></div>
+  </div>
+  <div style="margin-top:1.5rem;" class="card-panel">
+    <div class="panel-title">📊 Department Risk Summary</div>
+    <div class="table-wrap" style="border-radius:8px; border:1px solid var(--border);">
+      <table>
+        <thead><tr>
+          <th>Department</th><th>Active Exceptions</th><th>Avg Risk Score</th>
+        </tr></thead>
+        <tbody id="deptTable"><tr><td colspan="3" class="spinner">Loading</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── AUDIT REPORT ── -->
+<section id="tab-audit" class="section">
+  <div class="report-header">
+    <div>
+      <h2 style="font-size:1.2rem; font-weight:700;">📑 Audit Exception Report</h2>
+      <p style="color:var(--text2); font-size:0.82rem; margin-top:4px;" id="reportGenTime">Generating…</p>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+      <button class="btn btn-primary" onclick="exportCSV()">⬇ Export All</button>
+    </div>
+  </div>
+  <div class="two-col" id="auditSummaryCards"></div>
+  <div style="margin-top:1.5rem;" class="card-panel">
+    <div class="panel-title">🚨 Flagged Exceptions Requiring Action</div>
+    <div class="table-wrap" style="border-radius:8px; border:1px solid var(--border);">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Type</th><th>Requester</th><th>Risk Level</th>
+          <th>Risk Score</th><th>Status</th><th>Expires</th><th>Anomaly Type</th><th>Severity</th>
+        </tr></thead>
+        <tbody id="auditTable"><tr><td colspan="9" class="spinner">Loading</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;" class="card-panel">
+    <div class="panel-title">⏳ Stalled Review Queue</div>
+    <div class="table-wrap" style="border-radius:8px; border:1px solid var(--border);">
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Type</th><th>Department</th><th>Requester</th><th>Days Stalled</th>
+        </tr></thead>
+        <tbody id="stalledTable"><tr><td colspan="5" class="spinner">Loading</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEW EXCEPTION ── -->
+<section id="tab-new-exception" class="section">
+  <div class="card-panel" style="max-width:860px; margin:0 auto;">
+    <div class="panel-title">➕ Request New Policy Exception</div>
+    <form id="newExceptionForm" onsubmit="submitException(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>EXCEPTION TYPE *</label>
+          <select class="form-control" name="exception_type" required>
+            <option value="">Select type…</option>
+            <option>Admin/Root Access</option>
+            <option>Firewall Rule Exception</option>
+            <option>Encryption/Compliance Waiver</option>
+            <option>Data Access Exception</option>
+            <option>Development Environment Exception</option>
+            <option>Third-Party Vendor Access</option>
+            <option>Network Segmentation Bypass</option>
+            <option>Privileged Account Exception</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>RISK LEVEL *</label>
+          <select class="form-control" name="risk_level" required>
+            <option value="">Select level…</option>
+            <option>Critical</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>REQUESTER NAME *</label>
+          <input class="form-control" name="requester" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>DEPARTMENT</label>
+          <select class="form-control" name="department">
+            <option value="">Select department…</option>
+            <option>IT Operations</option><option>Finance</option><option>HR</option>
+            <option>Legal</option><option>Compliance</option><option>Engineering</option>
+            <option>Marketing</option><option>Sales</option><option>Risk Management</option>
+            <option>Security Operations</option><option>DevOps</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>APPROVER</label>
+          <select class="form-control" name="approver">
+            <option value="">Select approver…</option>
+            <option>Chief Security Officer - Michael Reed</option>
+            <option>IT Director - Sarah Chen</option>
+            <option>Compliance Manager - James Porter</option>
+            <option>Risk Officer - Anna Kowalski</option>
+            <option>CISO Deputy - Robert Nguyen</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>SYSTEM AFFECTED</label>
+          <input class="form-control" name="system_affected" placeholder="e.g. SAP ERP, Active Directory">
+        </div>
+        <div class="form-group">
+          <label>EXPIRY DATE *</label>
+          <input class="form-control" name="expiry_date" type="date" required>
+        </div>
+        <div class="form-group">
+          <label>ITSM TICKET REFERENCE</label>
+          <input class="form-control" name="ticket_reference" placeholder="e.g. ITSM-12345">
+        </div>
+        <div class="form-group form-full">
+          <label>BUSINESS JUSTIFICATION * (minimum 20 characters)</label>
+          <textarea class="form-control" name="justification" rows="4"
+            placeholder="Provide a detailed, specific justification for this exception request. Vague justifications will be rejected." required minlength="20"></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('newExceptionForm').reset()">Clear</button>
+        <button type="submit" class="btn btn-primary">Submit Exception Request</button>
+      </div>
+    </form>
+    <div id="formResult" style="display:none; margin-top:1rem;"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- Exception Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Exception Detail</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:5050';
+let currentPage = 1;
+let currentSort = 'risk_score';
+let currentSortOrder = 'desc';
+let searchTimer = null;
+let charts = {};
+
+// ── Clock ──
+function updateClock() {
+  document.getElementById('headerTime').textContent = new Date().toLocaleTimeString('en-GB');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── Tab switching ──
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelector(`[data-tab="${tab}"]`)?.classList.add('active');
+  if (tab === 'dashboard') loadDashboard();
+  if (tab === 'exceptions') loadExceptions();
+  if (tab === 'alerts') loadAlerts();
+  if (tab === 'heatmap') loadHeatmap();
+  if (tab === 'audit') loadAuditReport();
+}
+
+// ── Toast ──
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast show ${type}`;
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Risk badge helpers ──
+function riskBadge(level) {
+  const cls = level?.toLowerCase() || 'low';
+  return `<span class="badge badge-${cls}">${level || '–'}</span>`;
+}
+function statusBadge(status) {
+  const map = { Active:'active', Expired:'expired', 'Pending Review':'pending', Revoked:'revoked', 'Under Renewal':'renewal' };
+  const cls = map[status] || 'low';
+  return `<span class="badge badge-${cls}">${status || '–'}</span>`;
+}
+function riskBar(score, level) {
+  const cls = level?.toLowerCase() || 'medium';
+  const pct = Math.min(score, 100);
+  return `<div class="risk-bar"><div class="risk-fill ${cls}" style="width:${pct}%"></div></div><span style="font-size:0.8rem; margin-left:6px;">${score}</span>`;
+}
+function anomalyBadge(is_anomaly, anomaly_type) {
+  if (!is_anomaly) return '<span style="color:var(--text2); font-size:0.75rem;">✓ Normal</span>';
+  const labels = {
+    EXPIRED_ACTIVE_EXCEPTION: '🔴 Expired+Active',
+    CRITICAL_RISK_EXCEPTION:  '🟠 Critical Risk',
+    LONG_RUNNING_EXCEPTION:   '🟡 Long Running',
+    HIGH_RISK_LONG_EXCEPTION: '🟡 High+Long',
+    STALLED_REVIEW:           '⏸ Stalled',
+  };
+  const label = labels[anomaly_type] || '⚠ Anomaly';
+  return `<span class="badge badge-anomaly">${label}</span>`;
+}
+
+// ── Dashboard ──
+async function loadDashboard() {
+  try {
+    const res = await fetch(`${API}/api/analytics/summary`);
+    const data = await res.json();
+    const s = data.summary;
+
+    document.getElementById('metricsGrid').innerHTML = `
+      <div class="metric-card red">
+        <div class="metric-label">Expired but Active</div>
+        <div class="metric-value">${s.expired_but_active}</div>
+        <div class="metric-sub">⚠ Immediate action required</div>
+      </div>
+      <div class="metric-card orange">
+        <div class="metric-label">Expiring in 7 Days</div>
+        <div class="metric-value">${s.expiring_within_7_days}</div>
+        <div class="metric-sub">Needs immediate review</div>
+      </div>
+      <div class="metric-card yellow">
+        <div class="metric-label">Expiring in 30 Days</div>
+        <div class="metric-value">${s.expiring_within_30_days}</div>
+        <div class="metric-sub">Plan renewals</div>
+      </div>
+      <div class="metric-card green">
+        <div class="metric-label">Active Exceptions</div>
+        <div class="metric-value">${s.active}</div>
+        <div class="metric-sub">of ${s.total_exceptions} total</div>
+      </div>
+      <div class="metric-card purple">
+        <div class="metric-label">Anomalies Detected</div>
+        <div class="metric-value">${s.anomalous}</div>
+        <div class="metric-sub">${((s.anomalous/s.total_exceptions)*100).toFixed(1)}% of total</div>
+      </div>
+      <div class="metric-card blue">
+        <div class="metric-label">Avg Risk Score</div>
+        <div class="metric-value">${s.average_risk_score}</div>
+        <div class="metric-sub">Avg active days: ${s.average_days_active}</div>
+      </div>
+      <div class="metric-card yellow">
+        <div class="metric-label">Pending Review</div>
+        <div class="metric-value">${s.pending_review}</div>
+        <div class="metric-sub">Awaiting decision</div>
+      </div>
+      <div class="metric-card red">
+        <div class="metric-label">Revoked</div>
+        <div class="metric-value">${s.revoked}</div>
+        <div class="metric-sub">Formally closed</div>
+      </div>
+    `;
+
+    buildCharts(data);
+
+    // Top risk table
+    const tbody = document.getElementById('topRiskTable');
+    if (data.top_risky_exceptions.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--text2); padding:2rem;">No data</td></tr>';
+    } else {
+      tbody.innerHTML = data.top_risky_exceptions.map(e => `
+        <tr>
+          <td><a href="#" onclick="viewException('${e.id}')" style="color:var(--blue); text-decoration:none;">${e.id}</a></td>
+          <td>${e.exception_type}</td>
+          <td>${e.department || '–'}</td>
+          <td>${e.requester || '–'}</td>
+          <td>${riskBadge(e.risk_level)}</td>
+          <td>${riskBar(e.risk_score, e.risk_level)}</td>
+          <td>${e.days_active}</td>
+          <td>${statusBadge(e.status)}</td>
+          <td>${anomalyBadge(e.anomaly_type !== 'NORMAL', e.anomaly_type)}</td>
+        </tr>
+      `).join('');
+    }
+  } catch(err) {
+    document.getElementById('metricsGrid').innerHTML = `<div style="color:var(--red); padding:1rem;">Failed to load: ${err.message}</div>`;
+  }
+}
+
+function buildCharts(data) {
+  const colors = {
+    Critical: '#ff6b6b', High: '#ff9f43', Medium: '#ffd166', Low: '#00d4aa'
+  };
+  const anomalyColors = ['#ff6b6b','#ff9f43','#ffd166','#4fc3f7','#a855f7'];
+
+  // Risk level doughnut
+  if (charts.riskLevel) charts.riskLevel.destroy();
+  const rlLabels = data.by_risk_level.map(r => r.risk_level);
+  const rlData = data.by_risk_level.map(r => r.count);
+  charts.riskLevel = new Chart(document.getElementById('riskLevelChart'), {
+    type: 'doughnut',
+    data: {
+      labels: rlLabels,
+      datasets: [{ data: rlData, backgroundColor: rlLabels.map(l => colors[l] || '#888'), borderWidth: 2, borderColor: '#1a2540' }]
+    },
+    options: { plugins:{ legend:{ labels:{ color:'#8892b0', font:{size:11} } } }, maintainAspectRatio:false }
+  });
+
+  // Exception type bar
+  if (charts.type) charts.type.destroy();
+  charts.type = new Chart(document.getElementById('typeChart'), {
+    type: 'bar',
+    data: {
+      labels: data.by_exception_type.map(t => t.exception_type.replace(' Exception','').replace('/Compliance','') ),
+      datasets: [{ data: data.by_exception_type.map(t => t.count),
+        backgroundColor: '#e60028cc', borderRadius: 4 }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins:{ legend:{ display:false } },
+      scales:{ x:{ ticks:{ color:'#8892b0' }, grid:{ color:'rgba(42,58,106,0.5)' } }, y:{ ticks:{ color:'#8892b0', font:{size:10} }, grid:{ display:false } } },
+      maintainAspectRatio:false
+    }
+  });
+
+  // Monthly trend line
+  if (charts.trend) charts.trend.destroy();
+  charts.trend = new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: data.monthly_trend.map(m => m.month),
+      datasets: [{ label:'Exceptions Created', data: data.monthly_trend.map(m => m.count),
+        borderColor:'#e60028', backgroundColor:'rgba(230,0,40,0.1)', fill:true, tension:0.4, pointRadius:4 }]
+    },
+    options: {
+      plugins:{ legend:{ labels:{ color:'#8892b0', font:{size:11} } } },
+      scales:{ x:{ ticks:{ color:'#8892b0', font:{size:10} }, grid:{ color:'rgba(42,58,106,0.5)' } }, y:{ ticks:{ color:'#8892b0' }, grid:{ color:'rgba(42,58,106,0.5)' } } },
+      maintainAspectRatio:false
+    }
+  });
+
+  // Anomaly breakdown pie
+  if (charts.anomaly) charts.anomaly.destroy();
+  const anom = data.anomaly_breakdown.filter(a => a.anomaly_type !== 'NORMAL');
+  const anomLabels = {
+    EXPIRED_ACTIVE_EXCEPTION:'Expired+Active', CRITICAL_RISK_EXCEPTION:'Critical Risk',
+    LONG_RUNNING_EXCEPTION:'Long Running', HIGH_RISK_LONG_EXCEPTION:'High+Long', STALLED_REVIEW:'Stalled'
+  };
+  charts.anomaly = new Chart(document.getElementById('anomalyChart'), {
+    type: 'pie',
+    data: {
+      labels: anom.map(a => anomLabels[a.anomaly_type] || a.anomaly_type),
+      datasets: [{ data: anom.map(a => a.count), backgroundColor: anomalyColors, borderWidth: 2, borderColor:'#1a2540' }]
+    },
+    options: { plugins:{ legend:{ labels:{ color:'#8892b0', font:{size:11} } } }, maintainAspectRatio:false }
+  });
+}
+
+// ── Exception Registry ──
+async function loadExceptions() {
+  const status = document.getElementById('statusFilter').value;
+  const risk = document.getElementById('riskFilter').value;
+  const anomaly = document.getElementById('anomalyFilter').value;
+  const search = document.getElementById('searchInput').value;
+
+  const params = new URLSearchParams({
+    page: currentPage, per_page: 25,
+    sort_by: currentSort, sort_order: currentSortOrder,
+  });
+  if (status) params.set('status', status);
+  if (risk) params.set('risk_level', risk);
+  if (anomaly === 'true') params.set('anomaly_only', 'true');
+  if (search) params.set('search', search);
+
+  const tbody = document.getElementById('exceptionsTable');
+  tbody.innerHTML = '<tr><td colspan="11" class="spinner">Loading</td></tr>';
+
+  try {
+    const res = await fetch(`${API}/api/exceptions?${params}`);
+    const data = await res.json();
+    document.getElementById('tableCount').textContent = `${data.total} exceptions`;
+
+    if (data.exceptions.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:var(--text2); padding:2rem;">No exceptions found</td></tr>';
+    } else {
+      tbody.innerHTML = data.exceptions.map(e => {
+        const today = new Date();
+        const exp = new Date(e.expiry_date);
+        const daysLeft = Math.ceil((exp - today) / 86400000);
+        const expLabel = daysLeft < 0 ? `<span style="color:var(--red);">${e.expiry_date} ⚠</span>`
+                       : daysLeft <= 7 ? `<span style="color:var(--orange);">${e.expiry_date} (${daysLeft}d)</span>`
+                       : e.expiry_date;
+        return `<tr>
+          <td><a href="#" onclick="viewException('${e.id}')" style="color:var(--blue);text-decoration:none;font-weight:600;">${e.id}</a></td>
+          <td style="max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${e.exception_type}">${e.exception_type}</td>
+          <td>${e.department || '–'}</td>
+          <td>${e.requester || '–'}</td>
+          <td>${riskBadge(e.risk_level)}</td>
+          <td style="display:flex; align-items:center;">${riskBar(e.risk_score, e.risk_level)}</td>
+          <td>${statusBadge(e.status)}</td>
+          <td>${expLabel}</td>
+          <td>${e.days_active}</td>
+          <td>${anomalyBadge(e.is_anomaly, e.anomaly_type)}</td>
+          <td>
+            <button class="action-btn" onclick="viewException('${e.id}')">View</button>
+            ${e.status === 'Active' ? `<button class="action-btn" onclick="revokeException('${e.id}')">Revoke</button>` : ''}
+            ${e.status === 'Pending Review' ? `<button class="action-btn" onclick="approveException('${e.id}')">Approve</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    // Pagination
+    buildPagination(data.page, data.pages, data.total);
+  } catch(err) {
+    tbody.innerHTML = `<tr><td colspan="11" style="color:var(--red); padding:1rem;">${err.message}</td></tr>`;
+  }
+}
+
+function buildPagination(page, pages, total) {
+  const div = document.getElementById('paginationDiv');
+  let html = `<span class="page-info">Page ${page} of ${pages}</span>`;
+  if (page > 1) html += `<button class="page-btn" onclick="goPage(${page-1})">← Prev</button>`;
+  const start = Math.max(1, page - 2);
+  const end = Math.min(pages, page + 2);
+  for (let p = start; p <= end; p++) {
+    html += `<button class="page-btn ${p===page?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  if (page < pages) html += `<button class="page-btn" onclick="goPage(${page+1})">Next →</button>`;
+  div.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; loadExceptions(); }
+function setSort(col) {
+  if (currentSort === col) currentSortOrder = currentSortOrder === 'asc' ? 'desc' : 'asc';
+  else { currentSort = col; currentSortOrder = 'desc'; }
+  loadExceptions();
+}
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { currentPage = 1; loadExceptions(); }, 350);
+}
+
+// ── Exception actions ──
+async function approveException(id) {
+  const approver = prompt('Enter approver name:');
+  if (!approver) return;
+  const res = await fetch(`${API}/api/exceptions/${id}/approve`, {
+    method: 'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ approver })
+  });
+  const data = await res.json();
+  showToast(data.status === 'success' ? `${id} approved ✓` : data.message, data.status === 'success' ? 'success' : 'error');
+  loadExceptions();
+}
+
+async function revokeException(id) {
+  if (!confirm(`Revoke exception ${id}? This cannot be undone easily.`)) return;
+  const res = await fetch(`${API}/api/exceptions/${id}/revoke`, {
+    method: 'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ performed_by: 'Dashboard User', reason: 'Manual revocation' })
+  });
+  const data = await res.json();
+  showToast(data.status === 'success' ? `${id} revoked ✓` : data.message, data.status === 'success' ? 'success' : 'error');
+  loadExceptions();
+}
+
+async function viewException(id) {
+  try {
+    const res = await fetch(`${API}/api/exceptions/${id}`);
+    const data = await res.json();
+    const e = data.exception;
+    const auditTrail = data.audit_trail || [];
+
+    document.getElementById('modalTitle').textContent = `${e.id} — ${e.exception_type}`;
+    document.getElementById('modalBody').innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-item"><label>STATUS</label><p>${statusBadge(e.status)}</p></div>
+        <div class="detail-item"><label>RISK LEVEL</label><p>${riskBadge(e.risk_level)}</p></div>
+        <div class="detail-item"><label>RISK SCORE</label><p>${riskBar(e.risk_score, e.risk_level)}</p></div>
+        <div class="detail-item"><label>ANOMALY</label><p>${anomalyBadge(e.is_anomaly, e.anomaly_type)}</p></div>
+        <div class="detail-item"><label>REQUESTER</label><p>${e.requester || '–'}</p></div>
+        <div class="detail-item"><label>APPROVER</label><p>${e.approver || '–'}</p></div>
+        <div class="detail-item"><label>DEPARTMENT</label><p>${e.department || '–'}</p></div>
+        <div class="detail-item"><label>SYSTEM AFFECTED</label><p>${e.system_affected || '–'}</p></div>
+        <div class="detail-item"><label>CREATED DATE</label><p>${e.created_date}</p></div>
+        <div class="detail-item"><label>EXPIRY DATE</label><p>${e.expiry_date}</p></div>
+        <div class="detail-item"><label>LAST REVIEWED</label><p>${e.last_reviewed || '–'}</p></div>
+        <div class="detail-item"><label>RENEWAL COUNT</label><p>${e.renewal_count}</p></div>
+        <div class="detail-item"><label>DAYS ACTIVE</label><p>${e.days_active}</p></div>
+        <div class="detail-item"><label>TICKET REFERENCE</label><p>${e.ticket_reference || '–'}</p></div>
+      </div>
+      <div style="margin-bottom:1rem;">
+        <label style="font-size:0.72rem; color:var(--text2); letter-spacing:1px; text-transform:uppercase;">JUSTIFICATION</label>
+        <p style="background:var(--bg3); border-radius:8px; padding:12px; margin-top:6px; font-size:0.85rem; line-height:1.5;">${e.justification || '–'}</p>
+      </div>
+      ${e.anomaly_explanation ? `
+      <div style="margin-bottom:1rem; background:rgba(255,107,107,0.1); border:1px solid rgba(255,107,107,0.3); border-radius:8px; padding:12px;">
+        <label style="font-size:0.72rem; color:var(--red); letter-spacing:1px; text-transform:uppercase;">⚠ ANOMALY EXPLANATION</label>
+        <p style="font-size:0.85rem; margin-top:6px;">${e.anomaly_explanation}</p>
+      </div>
+      ` : ''}
+      <div style="display:flex; gap:8px; margin-bottom:1.5rem;">
+        ${e.status === 'Active' ? `<button class="btn btn-outline" onclick="revokeException('${e.id}'); closeModal()">Revoke</button>` : ''}
+        ${e.status === 'Pending Review' ? `<button class="btn btn-primary" onclick="approveException('${e.id}'); closeModal()">Approve</button>` : ''}
+        ${e.status === 'Active' ? `<button class="btn btn-success" onclick="renewException('${e.id}')">Renew</button>` : ''}
+      </div>
+      ${auditTrail.length > 0 ? `
+      <div>
+        <label style="font-size:0.72rem; color:var(--text2); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; display:block;">AUDIT TRAIL</label>
+        ${auditTrail.map(a => `
+          <div class="audit-entry">
+            <span class="audit-action">${a.action}</span>
+            <span class="audit-by"> · ${a.performed_by || 'System'}</span>
+            <div class="audit-time">${a.timestamp}</div>
+          </div>
+        `).join('')}
+      </div>
+      ` : ''}
+    `;
+    document.getElementById('detailModal').classList.add('open');
+  } catch(err) {
+    showToast('Failed to load exception details', 'error');
+  }
+}
+
+async function renewException(id) {
+  const days = prompt('Extend by how many days? (default 90)', '90');
+  if (!days) return;
+  const newExpiry = new Date(Date.now() + parseInt(days) * 86400000).toISOString().split('T')[0];
+  const res = await fetch(`${API}/api/exceptions/${id}/renew`, {
+    method: 'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ new_expiry_date: newExpiry, performed_by: 'Dashboard User' })
+  });
+  const data = await res.json();
+  showToast(data.status === 'success' ? `${id} renewed until ${data.new_expiry}` : data.message, data.status === 'success' ? 'success' : 'error');
+  closeModal();
+}
+
+function closeModal() { document.getElementById('detailModal').classList.remove('open'); }
+document.getElementById('detailModal').addEventListener('click', e => { if(e.target.id === 'detailModal') closeModal(); });
+
+// ── Alerts ──
+async function loadAlerts() {
+  const severity = document.getElementById('alertSeverityFilter').value;
+  const params = new URLSearchParams({ is_read: 'false', limit: 100 });
+  if (severity) params.set('severity', severity);
+
+  const container = document.getElementById('alertsList');
+  container.innerHTML = '<div class="spinner">Loading alerts</div>';
+
+  try {
+    const res = await fetch(`${API}/api/alerts?${params}`);
+    const data = await res.json();
+
+    document.getElementById('alertBadge').textContent = data.unread || 0;
+
+    if (data.alerts.length === 0) {
+      container.innerHTML = '<div style="text-align:center; color:var(--text2); padding:3rem;">✅ No active alerts</div>';
+      return;
+    }
+
+    const icons = { critical:'🚨', high:'⚠️', medium:'📋' };
+    container.innerHTML = data.alerts.map(a => `
+      <div class="alert-item ${a.severity}">
+        <div class="alert-icon">${icons[a.severity] || '📋'}</div>
+        <div class="alert-content">
+          <div class="alert-title">${a.alert_type?.replace(/_/g,' ')}</div>
+          <div class="alert-msg">${a.message}</div>
+          <div class="alert-meta">
+            ${a.exception_type ? `Type: ${a.exception_type} · ` : ''}
+            Dept: ${a.department || '–'} · ${a.created_at}
+          </div>
+        </div>
+        <button class="mark-read-btn" onclick="markAlertRead(${a.id}, this)">Mark read</button>
+      </div>
+    `).join('');
+  } catch(err) {
+    container.innerHTML = `<div style="color:var(--red);">Error: ${err.message}</div>`;
+  }
+}
+
+async function markAlertRead(id, btn) {
+  await fetch(`${API}/api/alerts/${id}/read`, { method: 'POST' });
+  btn.closest('.alert-item').style.opacity = '0.4';
+  btn.disabled = true;
+  btn.textContent = '✓ Read';
+}
+
+// ── Heatmap ──
+async function loadHeatmap() {
+  try {
+    const [heatRes, summaryRes] = await Promise.all([
+      fetch(`${API}/api/analytics/risk-heatmap`),
+      fetch(`${API}/api/analytics/summary`)
+    ]);
+    const heatData = await heatRes.json();
+    const summary = await summaryRes.json();
+
+    // Build heatmap matrix
+    const levels = ['Critical','High','Medium','Low'];
+    const deptMap = {};
+    for (const row of heatData.heatmap_data) {
+      if (!deptMap[row.department]) deptMap[row.department] = {};
+      deptMap[row.department][row.risk_level] = row.count;
+    }
+    const depts = Object.keys(deptMap).sort();
+
+    const maxCount = Math.max(...heatData.heatmap_data.map(r => r.count), 1);
+    const levelColors = { Critical:'230,0,40', High:'255,159,67', Medium:'255,209,102', Low:'0,212,170' };
+
+    let tableHTML = '<table class="heatmap-table"><thead><tr><th>Department</th>';
+    levels.forEach(l => tableHTML += `<th style="text-align:center;">${l}</th>`);
+    tableHTML += '</tr></thead><tbody>';
+
+    depts.forEach(dept => {
+      tableHTML += `<tr><td class="heatmap-dept">${dept}</td>`;
+      levels.forEach(l => {
+        const cnt = deptMap[dept][l] || 0;
+        const alpha = cnt > 0 ? 0.2 + 0.7 * (cnt / maxCount) : 0;
+        const color = levelColors[l];
+        const bg = cnt > 0 ? `rgba(${color},${alpha.toFixed(2)})` : 'transparent';
+        tableHTML += `<td style="text-align:center;"><div class="heatmap-cell" style="background:${bg};">${cnt > 0 ? cnt : '–'}</div></td>`;
+      });
+      tableHTML += '</tr>';
+    });
+    tableHTML += '</tbody></table>';
+    document.getElementById('heatmapContainer').innerHTML = tableHTML;
+
+    // Dept table
+    const deptRows = summary.by_department;
+    document.getElementById('deptTable').innerHTML = deptRows.map(d => `
+      <tr>
+        <td>${d.department}</td>
+        <td>${d.count}</td>
+        <td>${riskBar(Math.round(d.avg_risk), d.avg_risk >= 60 ? 'critical' : d.avg_risk >= 40 ? 'high' : d.avg_risk >= 20 ? 'medium' : 'low')}</td>
+      </tr>
+    `).join('');
+  } catch(err) {
+    document.getElementById('heatmapContainer').innerHTML = `<div style="color:var(--red);">Error: ${err.message}</div>`;
+  }
+}
+
+// ── Audit Report ──
+async function loadAuditReport() {
+  try {
+    const res = await fetch(`${API}/api/report/audit`);
+    const data = await res.json();
+
+    document.getElementById('reportGenTime').textContent = `Generated: ${new Date(data.generated_at).toLocaleString()} · Period: ${data.report_period}`;
+
+    document.getElementById('auditSummaryCards').innerHTML = `
+      <div class="card-panel">
+        <div class="panel-title" style="font-size:0.9rem;">🚨 Flagged Exceptions</div>
+        <div style="font-size:2.5rem; font-weight:700; color:var(--red);">${data.total_flagged}</div>
+        <div style="color:var(--text2); font-size:0.82rem; margin-top:6px;">Require immediate review or action</div>
+      </div>
+      <div class="card-panel">
+        <div class="panel-title" style="font-size:0.9rem;">⏳ Stalled Reviews</div>
+        <div style="font-size:2.5rem; font-weight:700; color:var(--yellow);">${data.total_pending}</div>
+        <div style="color:var(--text2); font-size:0.82rem; margin-top:6px;">Pending review queue</div>
+      </div>
+    `;
+
+    document.getElementById('auditTable').innerHTML = data.flagged_exceptions.slice(0,50).map(e => `
+      <tr>
+        <td><a href="#" onclick="viewException('${e.id}')" style="color:var(--blue);text-decoration:none;">${e.id}</a></td>
+        <td>${e.exception_type}</td>
+        <td>${e.requester || '–'}</td>
+        <td>${riskBadge(e.risk_level)}</td>
+        <td>${riskBar(e.risk_score, e.risk_level)}</td>
+        <td>${statusBadge(e.status)}</td>
+        <td>${e.expiry_date}</td>
+        <td><span class="badge badge-anomaly">${e.anomaly_type?.replace(/_/g,' ') || 'N/A'}</span></td>
+        <td>${riskBadge(e.severity)}</td>
+      </tr>
+    `).join('');
+
+    document.getElementById('stalledTable').innerHTML = data.pending_review.map(e => `
+      <tr>
+        <td><a href="#" onclick="viewException('${e.id}')" style="color:var(--blue);text-decoration:none;">${e.id}</a></td>
+        <td>${e.exception_type}</td>
+        <td>${e.department || '–'}</td>
+        <td>${e.requester || '–'}</td>
+        <td><span style="color:${e.days_since_last_review > 30 ? 'var(--red)' : 'var(--yellow)'}; font-weight:600;">${e.days_since_last_review} days</span></td>
+      </tr>
+    `).join('') || '<tr><td colspan="5" style="text-align:center; color:var(--text2);">No stalled reviews</td></tr>';
+  } catch(err) {
+    document.getElementById('auditSummaryCards').innerHTML = `<div style="color:var(--red);">Error: ${err.message}</div>`;
+  }
+}
+
+// ── Export CSV ──
+function exportCSV() {
+  window.open(`${API}/api/report/export`, '_blank');
+}
+
+// ── New Exception form ──
+async function submitException(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+
+  const res = await fetch(`${API}/api/exceptions`, {
+    method: 'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  const resultDiv = document.getElementById('formResult');
+
+  if (result.status === 'success') {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+      <div style="background:rgba(0,212,170,0.1); border:1px solid var(--green); border-radius:8px; padding:1rem;">
+        ✅ Exception <strong>${result.exception_id}</strong> submitted successfully.<br>
+        Calculated Risk Score: <strong>${result.risk_score}</strong>
+      </div>
+    `;
+    form.reset();
+    showToast(`Exception ${result.exception_id} created. Risk score: ${result.risk_score}`, 'success');
+  } else {
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `<div style="background:rgba(255,107,107,0.1); border:1px solid var(--red); border-radius:8px; padding:1rem;">❌ Error: ${result.message}</div>`;
+  }
+}
+
+// ── Init ──
+loadDashboard();
+loadAlerts();
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+exception_id,is_anomaly,anomaly_type,severity,explanation
+EXC-0001,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-27 but is still marked Active. Immediate revocation required.
+EXC-0002,False,NORMAL,low,Exception is within normal parameters.
+EXC-0003,False,NORMAL,low,Exception is within normal parameters.
+EXC-0004,False,NORMAL,low,Exception is within normal parameters.
+EXC-0005,False,NORMAL,low,Exception is within normal parameters.
+EXC-0006,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0007,True,STALLED_REVIEW,medium,Exception review has been pending for 53 days. Escalation required.
+EXC-0008,False,NORMAL,low,Exception is within normal parameters.
+EXC-0009,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 237 days without renewal. Consider revoking or formally renewing.
+EXC-0010,False,NORMAL,low,Exception is within normal parameters.
+EXC-0011,False,NORMAL,low,Exception is within normal parameters.
+EXC-0012,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 186 days without renewal. Consider revoking or formally renewing.
+EXC-0013,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-02 but is still marked Active. Immediate revocation required.
+EXC-0014,False,NORMAL,low,Exception is within normal parameters.
+EXC-0015,False,NORMAL,low,Exception is within normal parameters.
+EXC-0016,False,NORMAL,low,Exception is within normal parameters.
+EXC-0017,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-06-07 but is still marked Active. Immediate revocation required.
+EXC-0018,False,NORMAL,low,Exception is within normal parameters.
+EXC-0019,False,NORMAL,low,Exception is within normal parameters.
+EXC-0020,True,STALLED_REVIEW,medium,Exception review has been pending for 132 days. Escalation required.
+EXC-0021,False,NORMAL,low,Exception is within normal parameters.
+EXC-0022,False,NORMAL,low,Exception is within normal parameters.
+EXC-0023,False,NORMAL,low,Exception is within normal parameters.
+EXC-0024,False,NORMAL,low,Exception is within normal parameters.
+EXC-0025,False,NORMAL,low,Exception is within normal parameters.
+EXC-0026,False,NORMAL,low,Exception is within normal parameters.
+EXC-0027,False,NORMAL,low,Exception is within normal parameters.
+EXC-0028,False,NORMAL,low,Exception is within normal parameters.
+EXC-0029,False,NORMAL,low,Exception is within normal parameters.
+EXC-0030,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 128 days with no review in 110 days.
+EXC-0031,False,NORMAL,low,Exception is within normal parameters.
+EXC-0032,False,NORMAL,low,Exception is within normal parameters.
+EXC-0033,False,NORMAL,low,Exception is within normal parameters.
+EXC-0034,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-01 but is still marked Active. Immediate revocation required.
+EXC-0035,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-15 but is still marked Active. Immediate revocation required.
+EXC-0036,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-08-10 but is still marked Active. Immediate revocation required.
+EXC-0037,False,NORMAL,low,Exception is within normal parameters.
+EXC-0038,False,NORMAL,low,Exception is within normal parameters.
+EXC-0039,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0040,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0041,False,NORMAL,low,Exception is within normal parameters.
+EXC-0042,False,NORMAL,low,Exception is within normal parameters.
+EXC-0043,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-31 but is still marked Active. Immediate revocation required.
+EXC-0044,False,NORMAL,low,Exception is within normal parameters.
+EXC-0045,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 164 days with no review in 161 days.
+EXC-0046,False,NORMAL,low,Exception is within normal parameters.
+EXC-0047,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-18 but is still marked Active. Immediate revocation required.
+EXC-0048,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0049,False,NORMAL,low,Exception is within normal parameters.
+EXC-0050,False,NORMAL,low,Exception is within normal parameters.
+EXC-0051,False,NORMAL,low,Exception is within normal parameters.
+EXC-0052,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0053,False,NORMAL,low,Exception is within normal parameters.
+EXC-0054,False,NORMAL,low,Exception is within normal parameters.
+EXC-0055,False,NORMAL,low,Exception is within normal parameters.
+EXC-0056,False,NORMAL,low,Exception is within normal parameters.
+EXC-0057,False,NORMAL,low,Exception is within normal parameters.
+EXC-0058,False,NORMAL,low,Exception is within normal parameters.
+EXC-0059,False,NORMAL,low,Exception is within normal parameters.
+EXC-0060,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0061,False,NORMAL,low,Exception is within normal parameters.
+EXC-0062,False,NORMAL,low,Exception is within normal parameters.
+EXC-0063,False,NORMAL,low,Exception is within normal parameters.
+EXC-0064,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-25 but is still marked Active. Immediate revocation required.
+EXC-0065,False,NORMAL,low,Exception is within normal parameters.
+EXC-0066,False,NORMAL,low,Exception is within normal parameters.
+EXC-0067,False,NORMAL,low,Exception is within normal parameters.
+EXC-0068,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-30 but is still marked Active. Immediate revocation required.
+EXC-0069,False,NORMAL,low,Exception is within normal parameters.
+EXC-0070,False,NORMAL,low,Exception is within normal parameters.
+EXC-0071,False,NORMAL,low,Exception is within normal parameters.
+EXC-0072,False,NORMAL,low,Exception is within normal parameters.
+EXC-0073,False,NORMAL,low,Exception is within normal parameters.
+EXC-0074,False,NORMAL,low,Exception is within normal parameters.
+EXC-0075,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 228 days without renewal. Consider revoking or formally renewing.
+EXC-0076,False,NORMAL,low,Exception is within normal parameters.
+EXC-0077,False,NORMAL,low,Exception is within normal parameters.
+EXC-0078,False,NORMAL,low,Exception is within normal parameters.
+EXC-0079,False,NORMAL,low,Exception is within normal parameters.
+EXC-0080,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-26 but is still marked Active. Immediate revocation required.
+EXC-0081,False,NORMAL,low,Exception is within normal parameters.
+EXC-0082,False,NORMAL,low,Exception is within normal parameters.
+EXC-0083,False,NORMAL,low,Exception is within normal parameters.
+EXC-0084,False,NORMAL,low,Exception is within normal parameters.
+EXC-0085,False,NORMAL,low,Exception is within normal parameters.
+EXC-0086,False,NORMAL,low,Exception is within normal parameters.
+EXC-0087,False,NORMAL,low,Exception is within normal parameters.
+EXC-0088,False,NORMAL,low,Exception is within normal parameters.
+EXC-0089,False,NORMAL,low,Exception is within normal parameters.
+EXC-0090,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 203 days with no review in 149 days.
+EXC-0091,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0092,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 139 days with no review in 98 days.
+EXC-0093,False,NORMAL,low,Exception is within normal parameters.
+EXC-0094,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-02 but is still marked Active. Immediate revocation required.
+EXC-0095,False,NORMAL,low,Exception is within normal parameters.
+EXC-0096,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 225 days with no review in 197 days.
+EXC-0097,False,NORMAL,low,Exception is within normal parameters.
+EXC-0098,False,NORMAL,low,Exception is within normal parameters.
+EXC-0099,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-28 but is still marked Active. Immediate revocation required.
+EXC-0100,False,NORMAL,low,Exception is within normal parameters.
+EXC-0101,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-04 but is still marked Active. Immediate revocation required.
+EXC-0102,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-08-01 but is still marked Active. Immediate revocation required.
+EXC-0103,True,STALLED_REVIEW,medium,Exception review has been pending for 122 days. Escalation required.
+EXC-0104,False,NORMAL,low,Exception is within normal parameters.
+EXC-0105,False,NORMAL,low,Exception is within normal parameters.
+EXC-0106,False,NORMAL,low,Exception is within normal parameters.
+EXC-0107,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 147 days with no review in 108 days.
+EXC-0108,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-06 but is still marked Active. Immediate revocation required.
+EXC-0109,False,NORMAL,low,Exception is within normal parameters.
+EXC-0110,False,NORMAL,low,Exception is within normal parameters.
+EXC-0111,False,NORMAL,low,Exception is within normal parameters.
+EXC-0112,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0113,False,NORMAL,low,Exception is within normal parameters.
+EXC-0114,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-02 but is still marked Active. Immediate revocation required.
+EXC-0115,False,NORMAL,low,Exception is within normal parameters.
+EXC-0116,False,NORMAL,low,Exception is within normal parameters.
+EXC-0117,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 320 days without renewal. Consider revoking or formally renewing.
+EXC-0118,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-27 but is still marked Active. Immediate revocation required.
+EXC-0119,False,NORMAL,low,Exception is within normal parameters.
+EXC-0120,False,NORMAL,low,Exception is within normal parameters.
+EXC-0121,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0122,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 243 days without renewal. Consider revoking or formally renewing.
+EXC-0123,False,NORMAL,low,Exception is within normal parameters.
+EXC-0124,False,NORMAL,low,Exception is within normal parameters.
+EXC-0125,False,NORMAL,low,Exception is within normal parameters.
+EXC-0126,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 227 days without renewal. Consider revoking or formally renewing.
+EXC-0127,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-05 but is still marked Active. Immediate revocation required.
+EXC-0128,False,NORMAL,low,Exception is within normal parameters.
+EXC-0129,False,NORMAL,low,Exception is within normal parameters.
+EXC-0130,False,NORMAL,low,Exception is within normal parameters.
+EXC-0131,False,NORMAL,low,Exception is within normal parameters.
+EXC-0132,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 321 days without renewal. Consider revoking or formally renewing.
+EXC-0133,False,NORMAL,low,Exception is within normal parameters.
+EXC-0134,False,NORMAL,low,Exception is within normal parameters.
+EXC-0135,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-17 but is still marked Active. Immediate revocation required.
+EXC-0136,False,NORMAL,low,Exception is within normal parameters.
+EXC-0137,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 111 days with no review in 84 days.
+EXC-0138,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 214 days without renewal. Consider revoking or formally renewing.
+EXC-0139,False,NORMAL,low,Exception is within normal parameters.
+EXC-0140,False,NORMAL,low,Exception is within normal parameters.
+EXC-0141,False,NORMAL,low,Exception is within normal parameters.
+EXC-0142,False,NORMAL,low,Exception is within normal parameters.
+EXC-0143,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-06-16 but is still marked Active. Immediate revocation required.
+EXC-0144,False,NORMAL,low,Exception is within normal parameters.
+EXC-0145,False,NORMAL,low,Exception is within normal parameters.
+EXC-0146,False,NORMAL,low,Exception is within normal parameters.
+EXC-0147,False,NORMAL,low,Exception is within normal parameters.
+EXC-0148,False,NORMAL,low,Exception is within normal parameters.
+EXC-0149,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 224 days without renewal. Consider revoking or formally renewing.
+EXC-0150,False,NORMAL,low,Exception is within normal parameters.
+EXC-0151,False,NORMAL,low,Exception is within normal parameters.
+EXC-0152,False,NORMAL,low,Exception is within normal parameters.
+EXC-0153,False,NORMAL,low,Exception is within normal parameters.
+EXC-0154,True,STALLED_REVIEW,medium,Exception review has been pending for 147 days. Escalation required.
+EXC-0155,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 289 days without renewal. Consider revoking or formally renewing.
+EXC-0156,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-09 but is still marked Active. Immediate revocation required.
+EXC-0157,False,NORMAL,low,Exception is within normal parameters.
+EXC-0158,False,NORMAL,low,Exception is within normal parameters.
+EXC-0159,False,NORMAL,low,Exception is within normal parameters.
+EXC-0160,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0161,False,NORMAL,low,Exception is within normal parameters.
+EXC-0162,False,NORMAL,low,Exception is within normal parameters.
+EXC-0163,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-27 but is still marked Active. Immediate revocation required.
+EXC-0164,False,NORMAL,low,Exception is within normal parameters.
+EXC-0165,False,NORMAL,low,Exception is within normal parameters.
+EXC-0166,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-14 but is still marked Active. Immediate revocation required.
+EXC-0167,False,NORMAL,low,Exception is within normal parameters.
+EXC-0168,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-05 but is still marked Active. Immediate revocation required.
+EXC-0169,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-04 but is still marked Active. Immediate revocation required.
+EXC-0170,False,NORMAL,low,Exception is within normal parameters.
+EXC-0171,False,NORMAL,low,Exception is within normal parameters.
+EXC-0172,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0173,False,NORMAL,low,Exception is within normal parameters.
+EXC-0174,False,NORMAL,low,Exception is within normal parameters.
+EXC-0175,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 315 days with no review in 277 days.
+EXC-0176,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-28 but is still marked Active. Immediate revocation required.
+EXC-0177,False,NORMAL,low,Exception is within normal parameters.
+EXC-0178,False,NORMAL,low,Exception is within normal parameters.
+EXC-0179,False,NORMAL,low,Exception is within normal parameters.
+EXC-0180,False,NORMAL,low,Exception is within normal parameters.
+EXC-0181,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-07 but is still marked Active. Immediate revocation required.
+EXC-0182,False,NORMAL,low,Exception is within normal parameters.
+EXC-0183,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-03 but is still marked Active. Immediate revocation required.
+EXC-0184,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-14 but is still marked Active. Immediate revocation required.
+EXC-0185,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-12 but is still marked Active. Immediate revocation required.
+EXC-0186,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0187,False,NORMAL,low,Exception is within normal parameters.
+EXC-0188,False,NORMAL,low,Exception is within normal parameters.
+EXC-0189,False,NORMAL,low,Exception is within normal parameters.
+EXC-0190,False,NORMAL,low,Exception is within normal parameters.
+EXC-0191,False,NORMAL,low,Exception is within normal parameters.
+EXC-0192,False,NORMAL,low,Exception is within normal parameters.
+EXC-0193,False,NORMAL,low,Exception is within normal parameters.
+EXC-0194,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-03 but is still marked Active. Immediate revocation required.
+EXC-0195,False,NORMAL,low,Exception is within normal parameters.
+EXC-0196,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 341 days without renewal. Consider revoking or formally renewing.
+EXC-0197,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-03 but is still marked Active. Immediate revocation required.
+EXC-0198,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-09 but is still marked Active. Immediate revocation required.
+EXC-0199,False,NORMAL,low,Exception is within normal parameters.
+EXC-0200,False,NORMAL,low,Exception is within normal parameters.
+EXC-0201,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-04 but is still marked Active. Immediate revocation required.
+EXC-0202,False,NORMAL,low,Exception is within normal parameters.
+EXC-0203,True,STALLED_REVIEW,medium,Exception review has been pending for 104 days. Escalation required.
+EXC-0204,False,NORMAL,low,Exception is within normal parameters.
+EXC-0205,False,NORMAL,low,Exception is within normal parameters.
+EXC-0206,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 146 days with no review in 143 days.
+EXC-0207,False,NORMAL,low,Exception is within normal parameters.
+EXC-0208,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-24 but is still marked Active. Immediate revocation required.
+EXC-0209,False,NORMAL,low,Exception is within normal parameters.
+EXC-0210,False,NORMAL,low,Exception is within normal parameters.
+EXC-0211,False,NORMAL,low,Exception is within normal parameters.
+EXC-0212,False,NORMAL,low,Exception is within normal parameters.
+EXC-0213,False,NORMAL,low,Exception is within normal parameters.
+EXC-0214,True,STALLED_REVIEW,medium,Exception review has been pending for 43 days. Escalation required.
+EXC-0215,False,NORMAL,low,Exception is within normal parameters.
+EXC-0216,False,NORMAL,low,Exception is within normal parameters.
+EXC-0217,False,NORMAL,low,Exception is within normal parameters.
+EXC-0218,False,NORMAL,low,Exception is within normal parameters.
+EXC-0219,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0220,False,NORMAL,low,Exception is within normal parameters.
+EXC-0221,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-23 but is still marked Active. Immediate revocation required.
+EXC-0222,False,NORMAL,low,Exception is within normal parameters.
+EXC-0223,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 341 days without renewal. Consider revoking or formally renewing.
+EXC-0224,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-09 but is still marked Active. Immediate revocation required.
+EXC-0225,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-18 but is still marked Active. Immediate revocation required.
+EXC-0226,False,NORMAL,low,Exception is within normal parameters.
+EXC-0227,False,NORMAL,low,Exception is within normal parameters.
+EXC-0228,False,NORMAL,low,Exception is within normal parameters.
+EXC-0229,False,NORMAL,low,Exception is within normal parameters.
+EXC-0230,False,NORMAL,low,Exception is within normal parameters.
+EXC-0231,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0232,False,NORMAL,low,Exception is within normal parameters.
+EXC-0233,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0234,False,NORMAL,low,Exception is within normal parameters.
+EXC-0235,False,NORMAL,low,Exception is within normal parameters.
+EXC-0236,False,NORMAL,low,Exception is within normal parameters.
+EXC-0237,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-03 but is still marked Active. Immediate revocation required.
+EXC-0238,False,NORMAL,low,Exception is within normal parameters.
+EXC-0239,False,NORMAL,low,Exception is within normal parameters.
+EXC-0240,False,NORMAL,low,Exception is within normal parameters.
+EXC-0241,False,NORMAL,low,Exception is within normal parameters.
+EXC-0242,False,NORMAL,low,Exception is within normal parameters.
+EXC-0243,False,NORMAL,low,Exception is within normal parameters.
+EXC-0244,False,NORMAL,low,Exception is within normal parameters.
+EXC-0245,False,NORMAL,low,Exception is within normal parameters.
+EXC-0246,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-24 but is still marked Active. Immediate revocation required.
+EXC-0247,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 240 days with no review in 180 days.
+EXC-0248,False,NORMAL,low,Exception is within normal parameters.
+EXC-0249,False,NORMAL,low,Exception is within normal parameters.
+EXC-0250,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 97 days with no review in 74 days.
+EXC-0251,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-02 but is still marked Active. Immediate revocation required.
+EXC-0252,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-03 but is still marked Active. Immediate revocation required.
+EXC-0253,False,NORMAL,low,Exception is within normal parameters.
+EXC-0254,False,NORMAL,low,Exception is within normal parameters.
+EXC-0255,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0256,False,NORMAL,low,Exception is within normal parameters.
+EXC-0257,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-06 but is still marked Active. Immediate revocation required.
+EXC-0258,False,NORMAL,low,Exception is within normal parameters.
+EXC-0259,False,NORMAL,low,Exception is within normal parameters.
+EXC-0260,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 301 days without renewal. Consider revoking or formally renewing.
+EXC-0261,False,NORMAL,low,Exception is within normal parameters.
+EXC-0262,False,NORMAL,low,Exception is within normal parameters.
+EXC-0263,False,NORMAL,low,Exception is within normal parameters.
+EXC-0264,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 176 days with no review in 121 days.
+EXC-0265,False,NORMAL,low,Exception is within normal parameters.
+EXC-0266,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-16 but is still marked Active. Immediate revocation required.
+EXC-0267,False,NORMAL,low,Exception is within normal parameters.
+EXC-0268,False,NORMAL,low,Exception is within normal parameters.
+EXC-0269,False,NORMAL,low,Exception is within normal parameters.
+EXC-0270,False,NORMAL,low,Exception is within normal parameters.
+EXC-0271,False,NORMAL,low,Exception is within normal parameters.
+EXC-0272,False,NORMAL,low,Exception is within normal parameters.
+EXC-0273,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 267 days without renewal. Consider revoking or formally renewing.
+EXC-0274,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-18 but is still marked Active. Immediate revocation required.
+EXC-0275,False,NORMAL,low,Exception is within normal parameters.
+EXC-0276,False,NORMAL,low,Exception is within normal parameters.
+EXC-0277,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 274 days without renewal. Consider revoking or formally renewing.
+EXC-0278,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0279,False,NORMAL,low,Exception is within normal parameters.
+EXC-0280,False,NORMAL,low,Exception is within normal parameters.
+EXC-0281,False,NORMAL,low,Exception is within normal parameters.
+EXC-0282,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0283,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-20 but is still marked Active. Immediate revocation required.
+EXC-0284,False,NORMAL,low,Exception is within normal parameters.
+EXC-0285,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 239 days without renewal. Consider revoking or formally renewing.
+EXC-0286,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 184 days without renewal. Consider revoking or formally renewing.
+EXC-0287,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-29 but is still marked Active. Immediate revocation required.
+EXC-0288,False,NORMAL,low,Exception is within normal parameters.
+EXC-0289,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-24 but is still marked Active. Immediate revocation required.
+EXC-0290,False,NORMAL,low,Exception is within normal parameters.
+EXC-0291,False,NORMAL,low,Exception is within normal parameters.
+EXC-0292,False,NORMAL,low,Exception is within normal parameters.
+EXC-0293,False,NORMAL,low,Exception is within normal parameters.
+EXC-0294,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 146 days with no review in 111 days.
+EXC-0295,False,NORMAL,low,Exception is within normal parameters.
+EXC-0296,False,NORMAL,low,Exception is within normal parameters.
+EXC-0297,False,NORMAL,low,Exception is within normal parameters.
+EXC-0298,False,NORMAL,low,Exception is within normal parameters.
+EXC-0299,False,NORMAL,low,Exception is within normal parameters.
+EXC-0300,False,NORMAL,low,Exception is within normal parameters.
+EXC-0301,False,NORMAL,low,Exception is within normal parameters.
+EXC-0302,False,NORMAL,low,Exception is within normal parameters.
+EXC-0303,False,NORMAL,low,Exception is within normal parameters.
+EXC-0304,False,NORMAL,low,Exception is within normal parameters.
+EXC-0305,False,NORMAL,low,Exception is within normal parameters.
+EXC-0306,False,NORMAL,low,Exception is within normal parameters.
+EXC-0307,False,NORMAL,low,Exception is within normal parameters.
+EXC-0308,False,NORMAL,low,Exception is within normal parameters.
+EXC-0309,False,NORMAL,low,Exception is within normal parameters.
+EXC-0310,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0311,False,NORMAL,low,Exception is within normal parameters.
+EXC-0312,False,NORMAL,low,Exception is within normal parameters.
+EXC-0313,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-21 but is still marked Active. Immediate revocation required.
+EXC-0314,False,NORMAL,low,Exception is within normal parameters.
+EXC-0315,False,NORMAL,low,Exception is within normal parameters.
+EXC-0316,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-08-27 but is still marked Active. Immediate revocation required.
+EXC-0317,False,NORMAL,low,Exception is within normal parameters.
+EXC-0318,False,NORMAL,low,Exception is within normal parameters.
+EXC-0319,False,NORMAL,low,Exception is within normal parameters.
+EXC-0320,False,NORMAL,low,Exception is within normal parameters.
+EXC-0321,False,NORMAL,low,Exception is within normal parameters.
+EXC-0322,False,NORMAL,low,Exception is within normal parameters.
+EXC-0323,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 139 days with no review in 100 days.
+EXC-0324,False,NORMAL,low,Exception is within normal parameters.
+EXC-0325,False,NORMAL,low,Exception is within normal parameters.
+EXC-0326,False,NORMAL,low,Exception is within normal parameters.
+EXC-0327,False,NORMAL,low,Exception is within normal parameters.
+EXC-0328,False,NORMAL,low,Exception is within normal parameters.
+EXC-0329,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-04 but is still marked Active. Immediate revocation required.
+EXC-0330,False,NORMAL,low,Exception is within normal parameters.
+EXC-0331,False,NORMAL,low,Exception is within normal parameters.
+EXC-0332,False,NORMAL,low,Exception is within normal parameters.
+EXC-0333,False,NORMAL,low,Exception is within normal parameters.
+EXC-0334,False,NORMAL,low,Exception is within normal parameters.
+EXC-0335,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-07 but is still marked Active. Immediate revocation required.
+EXC-0336,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-06-28 but is still marked Active. Immediate revocation required.
+EXC-0337,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 221 days without renewal. Consider revoking or formally renewing.
+EXC-0338,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 293 days with no review in 244 days.
+EXC-0339,False,NORMAL,low,Exception is within normal parameters.
+EXC-0340,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0341,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0342,False,NORMAL,low,Exception is within normal parameters.
+EXC-0343,False,NORMAL,low,Exception is within normal parameters.
+EXC-0344,False,NORMAL,low,Exception is within normal parameters.
+EXC-0345,False,NORMAL,low,Exception is within normal parameters.
+EXC-0346,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-31 but is still marked Active. Immediate revocation required.
+EXC-0347,False,NORMAL,low,Exception is within normal parameters.
+EXC-0348,False,NORMAL,low,Exception is within normal parameters.
+EXC-0349,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0350,False,NORMAL,low,Exception is within normal parameters.
+EXC-0351,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0352,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-11 but is still marked Active. Immediate revocation required.
+EXC-0353,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-24 but is still marked Active. Immediate revocation required.
+EXC-0354,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-15 but is still marked Active. Immediate revocation required.
+EXC-0355,False,NORMAL,low,Exception is within normal parameters.
+EXC-0356,False,NORMAL,low,Exception is within normal parameters.
+EXC-0357,False,NORMAL,low,Exception is within normal parameters.
+EXC-0358,False,NORMAL,low,Exception is within normal parameters.
+EXC-0359,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0360,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-16 but is still marked Active. Immediate revocation required.
+EXC-0361,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0362,False,NORMAL,low,Exception is within normal parameters.
+EXC-0363,False,NORMAL,low,Exception is within normal parameters.
+EXC-0364,False,NORMAL,low,Exception is within normal parameters.
+EXC-0365,False,NORMAL,low,Exception is within normal parameters.
+EXC-0366,False,NORMAL,low,Exception is within normal parameters.
+EXC-0367,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-10 but is still marked Active. Immediate revocation required.
+EXC-0368,False,NORMAL,low,Exception is within normal parameters.
+EXC-0369,False,NORMAL,low,Exception is within normal parameters.
+EXC-0370,False,NORMAL,low,Exception is within normal parameters.
+EXC-0371,False,NORMAL,low,Exception is within normal parameters.
+EXC-0372,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-13 but is still marked Active. Immediate revocation required.
+EXC-0373,False,NORMAL,low,Exception is within normal parameters.
+EXC-0374,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0375,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-20 but is still marked Active. Immediate revocation required.
+EXC-0376,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0377,False,NORMAL,low,Exception is within normal parameters.
+EXC-0378,False,NORMAL,low,Exception is within normal parameters.
+EXC-0379,False,NORMAL,low,Exception is within normal parameters.
+EXC-0380,False,NORMAL,low,Exception is within normal parameters.
+EXC-0381,False,NORMAL,low,Exception is within normal parameters.
+EXC-0382,False,NORMAL,low,Exception is within normal parameters.
+EXC-0383,False,NORMAL,low,Exception is within normal parameters.
+EXC-0384,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-22 but is still marked Active. Immediate revocation required.
+EXC-0385,False,NORMAL,low,Exception is within normal parameters.
+EXC-0386,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0387,False,NORMAL,low,Exception is within normal parameters.
+EXC-0388,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-15 but is still marked Active. Immediate revocation required.
+EXC-0389,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0390,False,NORMAL,low,Exception is within normal parameters.
+EXC-0391,True,STALLED_REVIEW,medium,Exception review has been pending for 77 days. Escalation required.
+EXC-0392,False,NORMAL,low,Exception is within normal parameters.
+EXC-0393,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-22 but is still marked Active. Immediate revocation required.
+EXC-0394,False,NORMAL,low,Exception is within normal parameters.
+EXC-0395,True,STALLED_REVIEW,medium,Exception review has been pending for 146 days. Escalation required.
+EXC-0396,False,NORMAL,low,Exception is within normal parameters.
+EXC-0397,False,NORMAL,low,Exception is within normal parameters.
+EXC-0398,False,NORMAL,low,Exception is within normal parameters.
+EXC-0399,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-06 but is still marked Active. Immediate revocation required.
+EXC-0400,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 265 days with no review in 264 days.
+EXC-0401,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 138 days with no review in 101 days.
+EXC-0402,False,NORMAL,low,Exception is within normal parameters.
+EXC-0403,False,NORMAL,low,Exception is within normal parameters.
+EXC-0404,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-24 but is still marked Active. Immediate revocation required.
+EXC-0405,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-12 but is still marked Active. Immediate revocation required.
+EXC-0406,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 177 days with no review in 131 days.
+EXC-0407,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-02-03 but is still marked Active. Immediate revocation required.
+EXC-0408,False,NORMAL,low,Exception is within normal parameters.
+EXC-0409,False,NORMAL,low,Exception is within normal parameters.
+EXC-0410,False,NORMAL,low,Exception is within normal parameters.
+EXC-0411,False,NORMAL,low,Exception is within normal parameters.
+EXC-0412,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 235 days with no review in 230 days.
+EXC-0413,False,NORMAL,low,Exception is within normal parameters.
+EXC-0414,False,NORMAL,low,Exception is within normal parameters.
+EXC-0415,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-17 but is still marked Active. Immediate revocation required.
+EXC-0416,False,NORMAL,low,Exception is within normal parameters.
+EXC-0417,False,NORMAL,low,Exception is within normal parameters.
+EXC-0418,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-03 but is still marked Active. Immediate revocation required.
+EXC-0419,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-14 but is still marked Active. Immediate revocation required.
+EXC-0420,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-09 but is still marked Active. Immediate revocation required.
+EXC-0421,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-16 but is still marked Active. Immediate revocation required.
+EXC-0422,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-29 but is still marked Active. Immediate revocation required.
+EXC-0423,False,NORMAL,low,Exception is within normal parameters.
+EXC-0424,False,NORMAL,low,Exception is within normal parameters.
+EXC-0425,False,NORMAL,low,Exception is within normal parameters.
+EXC-0426,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0427,False,NORMAL,low,Exception is within normal parameters.
+EXC-0428,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0429,False,NORMAL,low,Exception is within normal parameters.
+EXC-0430,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-04 but is still marked Active. Immediate revocation required.
+EXC-0431,False,NORMAL,low,Exception is within normal parameters.
+EXC-0432,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 137 days with no review in 80 days.
+EXC-0433,False,NORMAL,low,Exception is within normal parameters.
+EXC-0434,False,NORMAL,low,Exception is within normal parameters.
+EXC-0435,False,NORMAL,low,Exception is within normal parameters.
+EXC-0436,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-14 but is still marked Active. Immediate revocation required.
+EXC-0437,False,NORMAL,low,Exception is within normal parameters.
+EXC-0438,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-08-30 but is still marked Active. Immediate revocation required.
+EXC-0439,False,NORMAL,low,Exception is within normal parameters.
+EXC-0440,True,STALLED_REVIEW,medium,Exception review has been pending for 165 days. Escalation required.
+EXC-0441,False,NORMAL,low,Exception is within normal parameters.
+EXC-0442,False,NORMAL,low,Exception is within normal parameters.
+EXC-0443,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0444,False,NORMAL,low,Exception is within normal parameters.
+EXC-0445,False,NORMAL,low,Exception is within normal parameters.
+EXC-0446,False,NORMAL,low,Exception is within normal parameters.
+EXC-0447,False,NORMAL,low,Exception is within normal parameters.
+EXC-0448,False,NORMAL,low,Exception is within normal parameters.
+EXC-0449,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0450,False,NORMAL,low,Exception is within normal parameters.
+EXC-0451,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-09 but is still marked Active. Immediate revocation required.
+EXC-0452,False,NORMAL,low,Exception is within normal parameters.
+EXC-0453,False,NORMAL,low,Exception is within normal parameters.
+EXC-0454,False,NORMAL,low,Exception is within normal parameters.
+EXC-0455,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 175 days with no review in 117 days.
+EXC-0456,False,NORMAL,low,Exception is within normal parameters.
+EXC-0457,False,NORMAL,low,Exception is within normal parameters.
+EXC-0458,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 330 days without renewal. Consider revoking or formally renewing.
+EXC-0459,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-30 but is still marked Active. Immediate revocation required.
+EXC-0460,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0461,False,NORMAL,low,Exception is within normal parameters.
+EXC-0462,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 321 days without renewal. Consider revoking or formally renewing.
+EXC-0463,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 185 days without renewal. Consider revoking or formally renewing.
+EXC-0464,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-03 but is still marked Active. Immediate revocation required.
+EXC-0465,False,NORMAL,low,Exception is within normal parameters.
+EXC-0466,False,NORMAL,low,Exception is within normal parameters.
+EXC-0467,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 333 days without renewal. Consider revoking or formally renewing.
+EXC-0468,True,LONG_RUNNING_EXCEPTION,high,Exception has been active for 302 days without renewal. Consider revoking or formally renewing.
+EXC-0469,True,STALLED_REVIEW,medium,Exception review has been pending for 35 days. Escalation required.
+EXC-0470,False,NORMAL,low,Exception is within normal parameters.
+EXC-0471,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-07-09 but is still marked Active. Immediate revocation required.
+EXC-0472,False,NORMAL,low,Exception is within normal parameters.
+EXC-0473,False,NORMAL,low,Exception is within normal parameters.
+EXC-0474,False,NORMAL,low,Exception is within normal parameters.
+EXC-0475,False,NORMAL,low,Exception is within normal parameters.
+EXC-0476,False,NORMAL,low,Exception is within normal parameters.
+EXC-0477,False,NORMAL,low,Exception is within normal parameters.
+EXC-0478,False,NORMAL,low,Exception is within normal parameters.
+EXC-0479,False,NORMAL,low,Exception is within normal parameters.
+EXC-0480,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0481,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-21 but is still marked Active. Immediate revocation required.
+EXC-0482,False,NORMAL,low,Exception is within normal parameters.
+EXC-0483,False,NORMAL,low,Exception is within normal parameters.
+EXC-0484,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-27 but is still marked Active. Immediate revocation required.
+EXC-0485,False,NORMAL,low,Exception is within normal parameters.
+EXC-0486,False,NORMAL,low,Exception is within normal parameters.
+EXC-0487,False,NORMAL,low,Exception is within normal parameters.
+EXC-0488,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-04-15 but is still marked Active. Immediate revocation required.
+EXC-0489,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-16 but is still marked Active. Immediate revocation required.
+EXC-0490,False,NORMAL,low,Exception is within normal parameters.
+EXC-0491,False,NORMAL,low,Exception is within normal parameters.
+EXC-0492,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-07 but is still marked Active. Immediate revocation required.
+EXC-0493,False,NORMAL,low,Exception is within normal parameters.
+EXC-0494,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 141 days with no review in 115 days.
+EXC-0495,False,NORMAL,low,Exception is within normal parameters.
+EXC-0496,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-11 but is still marked Active. Immediate revocation required.
+EXC-0497,False,NORMAL,low,Exception is within normal parameters.
+EXC-0498,False,NORMAL,low,Exception is within normal parameters.
+EXC-0499,False,NORMAL,low,Exception is within normal parameters.
+EXC-0500,False,NORMAL,low,Exception is within normal parameters.
+EXC-0501,False,NORMAL,low,Exception is within normal parameters.
+EXC-0502,False,NORMAL,low,Exception is within normal parameters.
+EXC-0503,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-12-31 but is still marked Active. Immediate revocation required.
+EXC-0504,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0505,False,NORMAL,low,Exception is within normal parameters.
+EXC-0506,False,NORMAL,low,Exception is within normal parameters.
+EXC-0507,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-03-13 but is still marked Active. Immediate revocation required.
+EXC-0508,False,NORMAL,low,Exception is within normal parameters.
+EXC-0509,False,NORMAL,low,Exception is within normal parameters.
+EXC-0510,False,NORMAL,low,Exception is within normal parameters.
+EXC-0511,False,NORMAL,low,Exception is within normal parameters.
+EXC-0512,False,NORMAL,low,Exception is within normal parameters.
+EXC-0513,False,NORMAL,low,Exception is within normal parameters.
+EXC-0514,False,NORMAL,low,Exception is within normal parameters.
+EXC-0515,False,NORMAL,low,Exception is within normal parameters.
+EXC-0516,False,NORMAL,low,Exception is within normal parameters.
+EXC-0517,False,NORMAL,low,Exception is within normal parameters.
+EXC-0518,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-07 but is still marked Active. Immediate revocation required.
+EXC-0519,False,NORMAL,low,Exception is within normal parameters.
+EXC-0520,False,NORMAL,low,Exception is within normal parameters.
+EXC-0521,False,NORMAL,low,Exception is within normal parameters.
+EXC-0522,False,NORMAL,low,Exception is within normal parameters.
+EXC-0523,False,NORMAL,low,Exception is within normal parameters.
+EXC-0524,False,NORMAL,low,Exception is within normal parameters.
+EXC-0525,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 240 days with no review in 197 days.
+EXC-0526,False,NORMAL,low,Exception is within normal parameters.
+EXC-0527,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-23 but is still marked Active. Immediate revocation required.
+EXC-0528,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-10 but is still marked Active. Immediate revocation required.
+EXC-0529,False,NORMAL,low,Exception is within normal parameters.
+EXC-0530,False,NORMAL,low,Exception is within normal parameters.
+EXC-0531,False,NORMAL,low,Exception is within normal parameters.
+EXC-0532,False,NORMAL,low,Exception is within normal parameters.
+EXC-0533,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-16 but is still marked Active. Immediate revocation required.
+EXC-0534,False,NORMAL,low,Exception is within normal parameters.
+EXC-0535,False,NORMAL,low,Exception is within normal parameters.
+EXC-0536,False,NORMAL,low,Exception is within normal parameters.
+EXC-0537,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 139 days with no review in 129 days.
+EXC-0538,False,NORMAL,low,Exception is within normal parameters.
+EXC-0539,False,NORMAL,low,Exception is within normal parameters.
+EXC-0540,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0541,False,NORMAL,low,Exception is within normal parameters.
+EXC-0542,False,NORMAL,low,Exception is within normal parameters.
+EXC-0543,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0544,False,NORMAL,low,Exception is within normal parameters.
+EXC-0545,False,NORMAL,low,Exception is within normal parameters.
+EXC-0546,False,NORMAL,low,Exception is within normal parameters.
+EXC-0547,False,NORMAL,low,Exception is within normal parameters.
+EXC-0548,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 321 days with no review in 280 days.
+EXC-0549,False,NORMAL,low,Exception is within normal parameters.
+EXC-0550,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-19 but is still marked Active. Immediate revocation required.
+EXC-0551,False,NORMAL,low,Exception is within normal parameters.
+EXC-0552,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0553,False,NORMAL,low,Exception is within normal parameters.
+EXC-0554,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 177 days with no review in 168 days.
+EXC-0555,False,NORMAL,low,Exception is within normal parameters.
+EXC-0556,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-25 but is still marked Active. Immediate revocation required.
+EXC-0557,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0558,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-01 but is still marked Active. Immediate revocation required.
+EXC-0559,False,NORMAL,low,Exception is within normal parameters.
+EXC-0560,True,STALLED_REVIEW,medium,Exception review has been pending for 201 days. Escalation required.
+EXC-0561,False,NORMAL,low,Exception is within normal parameters.
+EXC-0562,False,NORMAL,low,Exception is within normal parameters.
+EXC-0563,False,NORMAL,low,Exception is within normal parameters.
+EXC-0564,False,NORMAL,low,Exception is within normal parameters.
+EXC-0565,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-11-14 but is still marked Active. Immediate revocation required.
+EXC-0566,False,NORMAL,low,Exception is within normal parameters.
+EXC-0567,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-10-29 but is still marked Active. Immediate revocation required.
+EXC-0568,False,NORMAL,low,Exception is within normal parameters.
+EXC-0569,False,NORMAL,low,Exception is within normal parameters.
+EXC-0570,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0571,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 132 days with no review in 85 days.
+EXC-0572,False,NORMAL,low,Exception is within normal parameters.
+EXC-0573,False,NORMAL,low,Exception is within normal parameters.
+EXC-0574,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 263 days with no review in 210 days.
+EXC-0575,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-09-02 but is still marked Active. Immediate revocation required.
+EXC-0576,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2026-01-04 but is still marked Active. Immediate revocation required.
+EXC-0577,False,NORMAL,low,Exception is within normal parameters.
+EXC-0578,False,NORMAL,low,Exception is within normal parameters.
+EXC-0579,False,NORMAL,low,Exception is within normal parameters.
+EXC-0580,True,EXPIRED_ACTIVE_EXCEPTION,critical,Exception expired on 2025-08-29 but is still marked Active. Immediate revocation required.
+EXC-0581,False,NORMAL,low,Exception is within normal parameters.
+EXC-0582,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0583,True,CRITICAL_RISK_EXCEPTION,high,Critical-risk exception is active. Requires immediate re-evaluation and senior approval.
+EXC-0584,False,NORMAL,low,Exception is within normal parameters.
+EXC-0585,False,NORMAL,low,Exception is within normal parameters.
+EXC-0586,True,HIGH_RISK_LONG_EXCEPTION,medium,High-risk exception active for 207 days with no review in 206 days.
+EXC-0587,False,NORMAL,low,Exception is within normal parameters.
+EXC-0588,False,NORMAL,low,Exception is within normal parameters.
+EXC-0589,False,NORMAL,low,Exception is within normal parameters.
+EXC-0590,False,NORMAL,low,Exception is within normal parameters.
+EXC-0591,False,NORMAL,low,Exception is within normal parameters.
+EXC-0592,False,NORMAL,low,Exception is within normal parameters.
+EXC-0593,False,NORMAL,low,Exception is within normal parameters.
+EXC-0594,False,NORMAL,low,Exception is within normal parameters.
+EXC-0595,False,NORMAL,low,Exception is within normal parameters.
+EXC-0596,False,NORMAL,low,Exception is within normal parameters.
+EXC-0597,False,NORMAL,low,Exception is within normal parameters.
+EXC-0598,False,NORMAL,low,Exception is within normal parameters.
+EXC-0599,False,NORMAL,low,Exception is within normal parameters.
+EXC-0600,False,NORMAL,low,Exception is within normal parameters.
